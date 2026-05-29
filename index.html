@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agency Feedback Intelligence</title>
+  <meta name="description" content="Sistema de encuestas de satisfacción e inteligencia de demanda para agencias de viajes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="./supabase.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <noscript>Necesitás habilitar JavaScript para usar esta aplicación.</noscript>
+
+  <!-- Vista pública: encuesta para clientes -->
+  <main class="public-shell hidden" id="publicSurveyRoot">
+    <section class="public-card" aria-live="polite">
+      <header class="public-header">
+        <div class="brand-row">
+          <div class="brand-mark" id="publicBrandMark">AF</div>
+          <div>
+            <p class="eyebrow">ENCUESTA BREVE</p>
+            <h1 id="publicAgencyName">Agencia de viajes</h1>
+          </div>
+        </div>
+        <p id="publicIntro" class="lead-text">Tu respuesta ayuda a mejorar la atención, detectar oportunidades y diseñar mejores productos turísticos.</p>
+        <div class="public-meta">
+          <span>Tiempo estimado: 90 segundos</span>
+          <span>Sin datos sensibles</span>
+          <span>Respuesta anónima</span>
+        </div>
+      </header>
+
+      <form id="publicSurveyForm" class="public-form"></form>
+
+      <section id="publicThanks" class="empty-state hidden">
+        <h2>Respuesta recibida.</h2>
+        <p>Gracias. Esto no va a una carpeta decorativa: queda como evidencia para tomar mejores decisiones.</p>
+      </section>
+
+      <section id="publicError" class="empty-state hidden">
+        <h2>No se pudo cargar la encuesta.</h2>
+        <p>Verificá que el enlace sea correcto o que la encuesta pública esté habilitada.</p>
+      </section>
+    </section>
+  </main>
+
+  <!-- Vista privada: administración -->
+  <div class="admin-shell" id="adminRoot">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row sidebar-brand">
+        <div class="brand-mark">AF</div>
+        <div>
+          <h1>Agency Feedback</h1>
+          <p>Inteligencia de demanda</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-view="responses">Respuestas</button>
+        <button class="nav-link" data-view="survey">Encuesta</button>
+        <button class="nav-link" data-view="reports">Reportes</button>
+        <button class="nav-link" data-view="settings">Configuración</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <span>Agencia</span>
+          <strong id="agencyNameMini">—</strong>
+        </div>
+        <div class="mini-card">
+          <span>Base activa</span>
+          <strong id="datasetInfoMini">0 respuestas</strong>
+        </div>
+        <button class="btn btn-secondary" id="logoutBtn" type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="menuBtn" aria-label="Abrir menú">☰</button>
+          <button class="btn btn-secondary hidden" id="backToDashboardBtn" type="button">← Dashboard</button>
+          <div>
+            <p class="eyebrow">AGENCIA DE VIAJES · FEEDBACK OPERATIVO</p>
+            <h2 id="viewTitle">Dashboard</h2>
+            <p id="viewSubtitle">Lectura ejecutiva de satisfacción, fricción y oportunidades comerciales.</p>
+          </div>
+        </div>
+        <div class="topbar-actions" id="adminTopActions">
+          <button class="btn btn-secondary" id="copyPublicLinkBtn" type="button">Copiar link público</button>
+          <button class="btn btn-primary" id="syncBtn" type="button">Sincronizar</button>
+        </div>
+      </header>
+
+      <!-- Login -->
+      <section class="auth-screen" id="authScreen">
+        <div class="auth-card">
+          <div class="section-title">
+            <p class="eyebrow">ACCESO PRIVADO</p>
+            <h3>Ingresar al panel</h3>
+            <p>La encuesta pública no requiere login. El panel de análisis, configuración y edición sí.</p>
+          </div>
+
+          <form id="loginForm" class="form-grid auth-grid">
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="direccion@agencia.com" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Contraseña</span>
+              <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+            </label>
+            <button class="btn btn-primary span-2" id="loginSubmitBtn" type="submit">Ingresar</button>
+          </form>
+
+          <button type="button" class="link-btn" id="forgotPasswordBtn">Recuperar contraseña</button>
+          <div id="forgotPasswordPanel" class="inline-panel hidden">
+            <form id="forgotPasswordForm" class="form-grid one-col">
+              <label>
+                <span>Email de la cuenta</span>
+                <input type="email" id="recoveryEmailInput" placeholder="direccion@agencia.com" required />
+              </label>
+              <div class="form-actions">
+                <button class="btn btn-secondary" id="forgotPasswordSubmitBtn" type="submit">Enviar recuperación</button>
+                <button class="btn btn-plain" id="cancelForgotBtn" type="button">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="auth-separator"><span>crear cuenta inicial</span></div>
+
+          <form id="signupForm" class="form-grid auth-grid">
+            <label>
+              <span>Nombre de la agencia</span>
+              <input type="text" name="agency_name" placeholder="Viajes del Sur" required />
+            </label>
+            <label>
+              <span>Slug público</span>
+              <input type="text" name="agency_slug" placeholder="viajes-del-sur" pattern="[a-z0-9-]+" required />
+            </label>
+            <label>
+              <span>Email administrador</span>
+              <input type="email" name="email" placeholder="admin@agencia.com" autocomplete="email" required />
+            </label>
+            <label>
+              <span>Contraseña</span>
+              <input type="password" name="password" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required />
+            </label>
+            <button class="btn btn-secondary span-2" id="signupSubmitBtn" type="submit">Crear agencia</button>
+          </form>
+          <p class="small-note">El slug define el enlace público. Usá algo estable; cambiarlo después rompe QR impresos y links enviados.</p>
+        </div>
+      </section>
+
+      <!-- App privada -->
+      <section class="app-content hidden" id="appContent">
+        <section class="filters panel" id="globalFilters">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">FILTROS</p>
+              <h3>Segmentación de la evidencia</h3>
+            </div>
+            <span class="status-badge" id="datasetInfo">0 visibles / 0 totales</span>
+          </div>
+          <div class="filter-grid">
+            <label>
+              <span>Desde</span>
+              <input type="date" id="filterStartDate" />
+            </label>
+            <label>
+              <span>Hasta</span>
+              <input type="date" id="filterEndDate" />
+            </label>
+            <label>
+              <span>Etapa</span>
+              <select id="filterStage"><option value="">Todas</option></select>
+            </label>
+            <label>
+              <span>Producto de interés</span>
+              <select id="filterProduct"><option value="">Todos</option></select>
+            </label>
+            <button class="btn btn-secondary" id="clearFiltersBtn" type="button">Limpiar filtros</button>
+          </div>
+        </section>
+
+        <section class="view" id="dashboardView">
+          <div class="kpi-grid">
+            <article class="kpi-card"><span>Respuestas</span><strong id="kpiResponses">0</strong></article>
+            <article class="kpi-card"><span>NPS</span><strong id="kpiNps">0</strong></article>
+            <article class="kpi-card"><span>Experiencia media</span><strong id="kpiExperience">0,0</strong></article>
+            <article class="kpi-card"><span>Esfuerzo medio</span><strong id="kpiEffort">0,0</strong></article>
+            <article class="kpi-card"><span>Principal fricción</span><strong id="kpiFriction">—</strong></article>
+            <article class="kpi-card"><span>Producto demandado</span><strong id="kpiProduct">—</strong></article>
+          </div>
+
+          <div class="chart-grid">
+            <section class="chart-card"><h3>Distribución NPS</h3><canvas id="npsChart"></canvas></section>
+            <section class="chart-card"><h3>Principal fricción</h3><canvas id="frictionChart"></canvas></section>
+            <section class="chart-card"><h3>Producto / oportunidad</h3><canvas id="productChart"></canvas></section>
+            <section class="chart-card"><h3>Etapa del cliente</h3><canvas id="stageChart"></canvas></section>
+          </div>
+
+          <section class="insights-card report-grid">
+            <div>
+              <h3>Hallazgos automáticos</h3>
+              <ul id="insightsList" class="bullet-list"></ul>
+            </div>
+            <div>
+              <h3>Lectura ejecutiva</h3>
+              <div id="executiveSummary" class="report-summary"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="responsesView">
+          <section class="panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">BASE DE RESPUESTAS</p>
+                <h3>Evidencia capturada</h3>
+                <p class="small-note">La tabla es operativa: sirve para auditar, exportar y revisar comentarios textuales.</p>
+              </div>
+              <div class="export-bar">
+                <button class="btn btn-primary" id="exportCsvBtn" type="button">Exportar CSV</button>
+                <button class="btn btn-secondary" id="exportJsonBtn" type="button">Exportar JSON</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead id="responsesTableHead"></thead>
+                <tbody id="responsesTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="surveyView">
+          <div class="tabs">
+            <button class="tab active" data-survey-tab="preview">Vista pública</button>
+            <button class="tab" data-survey-tab="editor">Diseñar encuesta</button>
+            <span class="status-badge" id="schemaStatus">Encuesta estándar</span>
+          </div>
+
+          <section class="survey-tab active" id="surveyTab_preview">
+            <div class="grid two-columns">
+              <section class="panel">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">PREVISUALIZACIÓN</p>
+                    <h3>Encuesta que ve el cliente</h3>
+                    <p class="small-note">Este preview usa la misma definición que la encuesta pública real.</p>
+                  </div>
+                </div>
+                <div id="adminSurveyPreview" class="preview-box"></div>
+              </section>
+              <section class="panel">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">DISTRIBUCIÓN</p>
+                    <h3>Link público</h3>
+                    <p class="small-note">Usalo en WhatsApp, QR, email postventa o cierre de atención.</p>
+                  </div>
+                </div>
+                <label>
+                  <span>URL pública</span>
+                  <input id="publicLinkInput" readonly />
+                </label>
+                <div class="form-actions">
+                  <button class="btn btn-primary" id="copyPublicLinkBtn2" type="button">Copiar link</button>
+                  <a class="btn btn-secondary" id="openPublicLinkBtn" target="_blank" rel="noreferrer">Abrir encuesta</a>
+                </div>
+                <div class="logic-note">
+                  <strong>Recomendación operativa:</strong> enviá la encuesta al cerrar la interacción o dentro de las 24 horas posteriores. Si la mandás una semana después, ya no medís experiencia: medís memoria selectiva.
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="survey-tab hidden" id="surveyTab_editor">
+            <div class="grid two-columns">
+              <section class="panel">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">DISEÑO DE ENCUESTA</p>
+                    <h3>Preguntas activas</h3>
+                    <p class="small-note">Arrastrá para reordenar. Los campos base sostienen KPIs y hallazgos.</p>
+                  </div>
+                </div>
+                <div class="core-fields-info">
+                  <p><strong>Campos base:</strong> podés editar textos y opciones, pero no eliminarlos. Si eliminás el dato crítico, después el dashboard no hace magia; hace silencio.</p>
+                </div>
+                <div id="questionList" class="question-list"></div>
+                <div class="schema-add-bar">
+                  <span>Agregar campo:</span>
+                  <button class="btn btn-secondary" data-add-question="select" type="button">Opciones</button>
+                  <button class="btn btn-secondary" data-add-question="text" type="button">Texto</button>
+                  <button class="btn btn-secondary" data-add-question="number" type="button">Número</button>
+                  <button class="btn btn-secondary" data-add-question="textarea" type="button">Texto largo</button>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="section-header">
+                  <div>
+                    <p class="eyebrow">PUBLICACIÓN</p>
+                    <h3>Guardar diseño</h3>
+                  </div>
+                </div>
+                <div class="stack-actions">
+                  <button class="btn btn-primary" id="saveSchemaBtn" type="button">Guardar encuesta</button>
+                  <button class="btn btn-warning" id="resetSchemaBtn" type="button">Restaurar estándar</button>
+                </div>
+                <div class="logic-note">
+                  <strong>Criterio de producto:</strong> no agregues preguntas por ansiedad. Cada campo nuevo aumenta abandono. Si una pregunta no cambia una decisión comercial, sobra.
+                </div>
+                <div class="logic-note muted-note">
+                  La encuesta estándar está armada para capturar satisfacción, confianza, esfuerzo, fricción de compra y demanda latente con pocas preguntas.
+                </div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="reportsView">
+          <div class="grid two-columns">
+            <section class="panel">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">SÍNTESIS</p>
+                  <h3>Reporte ejecutivo</h3>
+                </div>
+              </div>
+              <div id="reportsList" class="report-summary"></div>
+            </section>
+            <section class="panel">
+              <div class="section-header">
+                <div>
+                  <p class="eyebrow">EXPORTABLES</p>
+                  <h3>Material de gestión</h3>
+                </div>
+              </div>
+              <div class="stack-actions">
+                <button class="btn btn-secondary" id="downloadReportJsonBtn" type="button">Descargar reporte JSON</button>
+                <button class="btn btn-secondary" id="printReportBtn" type="button">Imprimir / PDF</button>
+                <button class="btn btn-primary" id="downloadDashboardPdfBtn" type="button">Descargar dashboard PDF</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view hidden" id="settingsView">
+          <section class="panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">CONFIGURACIÓN</p>
+                <h3>Datos de la agencia</h3>
+              </div>
+            </div>
+            <form id="agencyForm" class="form-grid">
+              <label><span>Nombre comercial</span><input type="text" name="name" id="agencyNameInput" required /></label>
+              <label><span>Slug público</span><input type="text" name="slug" id="agencySlugInput" pattern="[a-z0-9-]+" required /></label>
+              <label><span>Email de contacto</span><input type="email" name="public_contact_email" id="agencyEmailInput" placeholder="contacto@agencia.com" /></label>
+              <label><span>Segmento principal</span><input type="text" name="segment" id="agencySegmentInput" placeholder="Minorista, corporativo, receptivo, lujo, etc." /></label>
+              <label class="span-2 inline-check"><input type="checkbox" id="publicSurveyEnabledInput" /> <span>Encuesta pública habilitada</span></label>
+              <div class="form-actions span-2"><button class="btn btn-primary" id="saveAgencyBtn" type="submit">Guardar cambios</button></div>
+            </form>
+          </section>
+
+          <section class="panel security-panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">SEGURIDAD</p>
+                <h3>Cambiar contraseña</h3>
+              </div>
+            </div>
+            <form id="changePasswordForm" class="form-grid">
+              <label><span>Nueva contraseña</span><input type="password" id="newPasswordInput" minlength="6" autocomplete="new-password" required /></label>
+              <label><span>Confirmar nueva contraseña</span><input type="password" id="confirmPasswordInput" minlength="6" autocomplete="new-password" required /></label>
+              <div class="form-actions span-2"><button class="btn btn-primary" id="changePasswordBtn" type="submit">Cambiar contraseña</button></div>
+            </form>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer" id="appFooter">
+    <p>Agency Feedback Intelligence · Sistema de encuestas, hallazgos y oportunidades para agencias de viajes.</p>
+  </footer>
+
+  <div class="toast hidden" id="toast"></div>
+</body>
+</html>

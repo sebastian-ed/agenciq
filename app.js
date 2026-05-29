@@ -3,69 +3,74 @@
 
 const DEFAULT_SURVEY_SCHEMA = [
   {
-    id: "travel_stage", name: "travel_stage", label: "¿En qué etapa estás respecto del viaje?", type: "select",
+    id: "travel_stage", name: "travel_stage", label: "¿En qué etapa estás respecto a la experiencia o escapada?", type: "select",
     required: true, core: true,
-    options: ["Ya contraté o viajé", "Estoy comparando opciones", "Pedí asesoramiento y no avancé", "Sólo estaba explorando"]
+    options: ["Ya participé de una experiencia", "Estoy evaluando una próxima salida", "Pedí información y todavía no decidí", "Solo estoy explorando ideas para más adelante"]
   },
   {
-    id: "customer_type", name: "customer_type", label: "¿Qué tipo de cliente sos?", type: "select",
+    id: "customer_type", name: "customer_type", label: "¿Qué tipo de viajero/a sos?", type: "select",
     required: true, core: true,
-    options: ["Primera vez con la agencia", "Cliente recurrente", "Vine por recomendación", "Empresa / corporativo"]
+    options: ["Primera vez con Viajes y Escapadas", "Ya participé antes", "Llegué por recomendación", "Los sigo en redes y me interesan sus propuestas"]
   },
   {
-    id: "trip_type", name: "trip_type", label: "¿Qué tipo de viaje o experiencia buscabas?", type: "select",
+    id: "trip_type", name: "trip_type", label: "¿Qué tipo de experiencia te interesa más?", type: "select",
     required: true, core: true,
-    options: ["Vacaciones familiares", "Viaje en pareja", "Escapada corta", "Aventura / naturaleza", "All inclusive / descanso", "Viaje corporativo", "Luna de miel", "Otro"]
+    options: ["Escapada de día", "Turismo rural / agroturismo", "Experiencia gastronómica / slow food", "Turismo cultural", "Naturaleza y aire libre", "Salida grupal", "Itinerario personalizado", "Otra"]
   },
   {
-    id: "service_quality", name: "service_quality", label: "Calidad general de la atención", type: "rating",
+    id: "service_quality", name: "service_quality", label: "Calidad general de la atención recibida", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Mala", highLabel: "Excelente"
+    lowLabel: "Mala", highLabel: "Excelente",
+    help: "1 Mala · 2 Regular · 3 Correcta · 4 Muy buena · 5 Excelente"
   },
   {
-    id: "communication_quality", name: "communication_quality", label: "Claridad de la información recibida", type: "rating",
+    id: "communication_quality", name: "communication_quality", label: "Claridad de la información sobre la experiencia", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Confusa", highLabel: "Muy clara"
+    lowLabel: "Confusa", highLabel: "Muy clara",
+    help: "1 Confusa · 2 Poco clara · 3 Aceptable · 4 Clara · 5 Muy clara"
   },
   {
     id: "trust_score", name: "trust_score", label: "Nivel de confianza que te transmitió la propuesta", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Baja", highLabel: "Alta"
+    lowLabel: "Baja", highLabel: "Muy alta",
+    help: "1 Baja · 2 Regular · 3 Aceptable · 4 Alta · 5 Muy alta"
   },
   {
-    id: "effort_score", name: "effort_score", label: "¿Qué tan simple fue resolver tu consulta o compra?", type: "rating",
+    id: "effort_score", name: "effort_score", label: "¿Qué tan simple fue consultar, reservar o entender cómo participar?", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Difícil", highLabel: "Simple"
+    lowLabel: "Difícil", highLabel: "Muy simple",
+    help: "1 Difícil · 2 Poco simple · 3 Aceptable · 4 Simple · 5 Muy simple"
   },
   {
     id: "main_friction", name: "main_friction", label: "¿Qué factor condicionó más tu decisión?", type: "select",
     required: true, core: true,
-    options: ["Precio", "Falta de claridad", "Demora en la respuesta", "Pocas alternativas", "Financiación / formas de pago", "Disponibilidad", "Confianza", "Ninguno"]
+    options: ["Precio", "Fecha o disponibilidad", "Falta de información detallada", "Distancia / punto de salida", "Duración de la experiencia", "Forma de pago", "No tenía claro qué incluía", "Ninguno"]
   },
   {
     id: "improvement_area", name: "improvement_area", label: "¿Qué deberíamos mejorar primero?", type: "select",
     required: true, core: true,
-    options: ["Rapidez de respuesta", "Claridad de cotización", "Más alternativas", "Seguimiento postventa", "Formas de pago", "Atención durante el viaje", "Productos ofrecidos", "Nada en particular"]
+    options: ["Más detalle sobre itinerario e incluidos", "Más fechas disponibles", "Más variedad de destinos", "Mejor comunicación previa a la salida", "Más opciones de pago", "Más contenido visual de las experiencias", "Seguimiento después de consultar", "Nada en particular"]
   },
   {
-    id: "product_interest", name: "product_interest", label: "¿Qué producto te gustaría que ofrezcamos o mejoremos?", type: "select",
+    id: "product_interest", name: "product_interest", label: "¿Qué tipo de propuesta te gustaría ver más seguido?", type: "select",
     required: true, core: true,
-    options: ["Escapadas nacionales", "Paquetes internacionales", "All inclusive", "Viajes grupales", "Experiencias locales", "Viajes corporativos", "Viajes a medida", "No lo sé"]
+    options: ["Escapadas por Provincia de Buenos Aires", "Experiencias rurales y de campo", "Rutas gastronómicas", "Turismo cultural e histórico", "Experiencias de naturaleza", "Salidas para grupos reducidos", "Propuestas de fin de semana", "Experiencias personalizadas"]
   },
   {
-    id: "price_sensitivity", name: "price_sensitivity", label: "¿Cómo evaluaste el precio frente al valor recibido?", type: "select",
+    id: "price_sensitivity", name: "price_sensitivity", label: "¿Cómo evaluás el precio frente al valor de la experiencia?", type: "select",
     required: true, core: true,
-    options: ["Muy conveniente", "Razonable", "Algo caro", "Caro para lo ofrecido", "No llegué a evaluar precio"]
+    options: ["Muy conveniente", "Razonable", "Algo caro", "Caro para lo ofrecido", "Todavía no llegué a evaluar precio"]
   },
   {
-    id: "nps", name: "nps", label: "¿Qué tan probable es que recomiendes la agencia?", type: "nps",
+    id: "nps", name: "nps", label: "¿Qué tan probable es que recomiendes Viajes y Escapadas?", type: "nps",
     required: true, core: true, min: 0, max: 10,
-    lowLabel: "Nada probable", highLabel: "Muy probable"
+    lowLabel: "Nada probable", highLabel: "Muy probable",
+    help: "0 Nada probable · 10 Muy probable"
   },
   {
-    id: "open_feedback", name: "open_feedback", label: "En una frase: ¿qué haría que la experiencia sea mejor?", type: "textarea",
+    id: "open_feedback", name: "open_feedback", label: "En una frase: ¿qué haría que la experiencia o la propuesta sea mejor?", type: "textarea",
     required: false, core: true, rows: 3,
-    placeholder: "Ej. más opciones comparables, respuesta más rápida, detalle de condiciones, etc."
+    placeholder: "Escribí una respuesta breve."
   }
 ];
 

@@ -3,69 +3,74 @@
 
 const DEFAULT_SURVEY_SCHEMA = [
   {
-    id: "travel_stage", name: "travel_stage", label: "¿En qué etapa estás respecto del viaje?", type: "select",
+    id: "travel_stage", name: "travel_stage", label: "¿En qué etapa estás respecto a la experiencia o escapada?", type: "select",
     required: true, core: true,
-    options: ["Ya contraté o viajé", "Estoy comparando opciones", "Pedí asesoramiento y no avancé", "Sólo estaba explorando"]
+    options: ["Ya participé de una experiencia", "Estoy evaluando una próxima salida", "Pedí información y todavía no decidí", "Solo estoy explorando ideas para más adelante"]
   },
   {
-    id: "customer_type", name: "customer_type", label: "¿Qué tipo de cliente sos?", type: "select",
+    id: "customer_type", name: "customer_type", label: "¿Qué tipo de viajero/a sos?", type: "select",
     required: true, core: true,
-    options: ["Primera vez con la agencia", "Cliente recurrente", "Vine por recomendación", "Empresa / corporativo"]
+    options: ["Primera vez con Viajes y Escapadas", "Ya participé antes", "Llegué por recomendación", "Los sigo en redes y me interesan sus propuestas"]
   },
   {
-    id: "trip_type", name: "trip_type", label: "¿Qué tipo de viaje o experiencia buscabas?", type: "select",
+    id: "trip_type", name: "trip_type", label: "¿Qué tipo de experiencia te interesa más?", type: "select",
     required: true, core: true,
-    options: ["Vacaciones familiares", "Viaje en pareja", "Escapada corta", "Aventura / naturaleza", "All inclusive / descanso", "Viaje corporativo", "Luna de miel", "Otro"]
+    options: ["Escapada de día", "Turismo rural / agroturismo", "Experiencia gastronómica / slow food", "Turismo cultural", "Naturaleza y aire libre", "Salida grupal", "Itinerario personalizado", "Otra"]
   },
   {
-    id: "service_quality", name: "service_quality", label: "Calidad general de la atención", type: "rating",
+    id: "service_quality", name: "service_quality", label: "Calidad general de la atención recibida", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Mala", highLabel: "Excelente"
+    lowLabel: "Mala", highLabel: "Excelente",
+    help: "1 Mala · 2 Regular · 3 Correcta · 4 Muy buena · 5 Excelente"
   },
   {
-    id: "communication_quality", name: "communication_quality", label: "Claridad de la información recibida", type: "rating",
+    id: "communication_quality", name: "communication_quality", label: "Claridad de la información sobre la experiencia", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Confusa", highLabel: "Muy clara"
+    lowLabel: "Confusa", highLabel: "Muy clara",
+    help: "1 Confusa · 2 Poco clara · 3 Aceptable · 4 Clara · 5 Muy clara"
   },
   {
     id: "trust_score", name: "trust_score", label: "Nivel de confianza que te transmitió la propuesta", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Baja", highLabel: "Alta"
+    lowLabel: "Baja", highLabel: "Muy alta",
+    help: "1 Baja · 2 Regular · 3 Aceptable · 4 Alta · 5 Muy alta"
   },
   {
-    id: "effort_score", name: "effort_score", label: "¿Qué tan simple fue resolver tu consulta o compra?", type: "rating",
+    id: "effort_score", name: "effort_score", label: "¿Qué tan simple fue consultar, reservar o entender cómo participar?", type: "rating",
     required: true, core: true, min: 1, max: 5,
-    lowLabel: "Difícil", highLabel: "Simple"
+    lowLabel: "Difícil", highLabel: "Muy simple",
+    help: "1 Difícil · 2 Poco simple · 3 Aceptable · 4 Simple · 5 Muy simple"
   },
   {
     id: "main_friction", name: "main_friction", label: "¿Qué factor condicionó más tu decisión?", type: "select",
     required: true, core: true,
-    options: ["Precio", "Falta de claridad", "Demora en la respuesta", "Pocas alternativas", "Financiación / formas de pago", "Disponibilidad", "Confianza", "Ninguno"]
+    options: ["Precio", "Fecha o disponibilidad", "Falta de información detallada", "Distancia / punto de salida", "Duración de la experiencia", "Forma de pago", "No tenía claro qué incluía", "Ninguno"]
   },
   {
     id: "improvement_area", name: "improvement_area", label: "¿Qué deberíamos mejorar primero?", type: "select",
     required: true, core: true,
-    options: ["Rapidez de respuesta", "Claridad de cotización", "Más alternativas", "Seguimiento postventa", "Formas de pago", "Atención durante el viaje", "Productos ofrecidos", "Nada en particular"]
+    options: ["Más detalle sobre itinerario e incluidos", "Más fechas disponibles", "Más variedad de destinos", "Mejor comunicación previa a la salida", "Más opciones de pago", "Más contenido visual de las experiencias", "Seguimiento después de consultar", "Nada en particular"]
   },
   {
-    id: "product_interest", name: "product_interest", label: "¿Qué producto te gustaría que ofrezcamos o mejoremos?", type: "select",
+    id: "product_interest", name: "product_interest", label: "¿Qué tipo de propuesta te gustaría ver más seguido?", type: "select",
     required: true, core: true,
-    options: ["Escapadas nacionales", "Paquetes internacionales", "All inclusive", "Viajes grupales", "Experiencias locales", "Viajes corporativos", "Viajes a medida", "No lo sé"]
+    options: ["Escapadas por Provincia de Buenos Aires", "Experiencias rurales y de campo", "Rutas gastronómicas", "Turismo cultural e histórico", "Experiencias de naturaleza", "Salidas para grupos reducidos", "Propuestas de fin de semana", "Experiencias personalizadas"]
   },
   {
-    id: "price_sensitivity", name: "price_sensitivity", label: "¿Cómo evaluaste el precio frente al valor recibido?", type: "select",
+    id: "price_sensitivity", name: "price_sensitivity", label: "¿Cómo evaluás el precio frente al valor de la experiencia?", type: "select",
     required: true, core: true,
-    options: ["Muy conveniente", "Razonable", "Algo caro", "Caro para lo ofrecido", "No llegué a evaluar precio"]
+    options: ["Muy conveniente", "Razonable", "Algo caro", "Caro para lo ofrecido", "Todavía no llegué a evaluar precio"]
   },
   {
-    id: "nps", name: "nps", label: "¿Qué tan probable es que recomiendes la agencia?", type: "nps",
+    id: "nps", name: "nps", label: "¿Qué tan probable es que recomiendes Viajes y Escapadas?", type: "nps",
     required: true, core: true, min: 0, max: 10,
-    lowLabel: "Nada probable", highLabel: "Muy probable"
+    lowLabel: "Nada probable", highLabel: "Muy probable",
+    help: "0 Nada probable · 10 Muy probable"
   },
   {
-    id: "open_feedback", name: "open_feedback", label: "En una frase: ¿qué haría que la experiencia sea mejor?", type: "textarea",
+    id: "open_feedback", name: "open_feedback", label: "En una frase: ¿qué haría que la experiencia o la propuesta sea mejor?", type: "textarea",
     required: false, core: true, rows: 3,
-    placeholder: "Ej. más opciones comparables, respuesta más rápida, detalle de condiciones, etc."
+    placeholder: "Escribí una respuesta breve."
   }
 ];
 
@@ -694,26 +699,107 @@ function renderDashboard() {
   el.reportsList.innerHTML = [...buildExecutiveSummary(rows, metrics), ...messages.map(m => `<strong>Hallazgo:</strong> ${escapeHtml(m)}`)].map(block => `<div class="report-block">${block}</div>`).join("");
 }
 
+function percentage(count, total) {
+  if (!total) return 0;
+  return Math.round((Number(count || 0) / total) * 100);
+}
+
+function sampleQualityLabel(total) {
+  if (total === 0) return { label: "sin base", minNext: 10 };
+  if (total < 10) return { label: "exploratoria", minNext: 10 };
+  if (total < 30) return { label: "indicativa", minNext: 30 };
+  if (total < 100) return { label: "operativa", minNext: 100 };
+  return { label: "robusta", minNext: null };
+}
+
+function fivePointBand(value) {
+  const n = Number(value || 0);
+  if (n >= 4.5) return "excelente";
+  if (n >= 4.0) return "favorable";
+  if (n >= 3.4) return "aceptable con margen de mejora";
+  if (n >= 2.8) return "riesgosa";
+  return "crítica";
+}
+
+function npsBand(value) {
+  const n = Number(value || 0);
+  if (n >= 50) return "muy favorable";
+  if (n >= 20) return "favorable";
+  if (n >= 0) return "neutral";
+  return "crítico";
+}
+
+function actionForFriction(friction) {
+  const value = String(friction || "").toLowerCase();
+  if (value.includes("precio")) return "Auditar la propuesta de valor antes de descontar: mostrar incluidos, diferencial, cupos y prueba social. Si el precio sigue siendo barrera, testear financiación o paquetes escalonados.";
+  if (value.includes("fecha") || value.includes("disponibilidad")) return "Publicar calendario de salidas, cupos reales, lista de espera y alternativas cercanas. La disponibilidad debe operar como producto, no como conversación manual.";
+  if (value.includes("información") || value.includes("incluía") || value.includes("incluia")) return "Estandarizar ficha comercial: itinerario, horarios, punto de salida, incluidos/no incluidos, política de cambios y preguntas frecuentes.";
+  if (value.includes("distancia") || value.includes("salida")) return "Segmentar campañas por zona, explicitar puntos de encuentro y validar alternativas de pickup cuando el margen lo permita.";
+  if (value.includes("duración") || value.includes("duracion")) return "Crear variantes por duración: salida corta, jornada completa y fin de semana. La objeción puede ser de formato, no de interés.";
+  if (value.includes("pago")) return "Hacer visibles medios de pago, señas, cuotas y vencimientos. Si el método de pago aparece tarde, baja conversión.";
+  if (value.includes("ninguno")) return "No sobreactuar cambios. Mantener el estándar y buscar oportunidades en producto, recurrencia o referidos.";
+  return "Convertir esta fricción en una mejora concreta del proceso comercial y medir si baja en la próxima tanda de respuestas.";
+}
+
+function actionForProduct(product) {
+  const value = String(product || "").toLowerCase();
+  if (value.includes("gastron")) return "Armar un test comercial de rutas gastronómicas con 2 o 3 fechas, precio objetivo, cupos limitados y campaña a base caliente.";
+  if (value.includes("rural") || value.includes("campo")) return "Validar experiencias rurales con foco en autenticidad, fotos reales, anfitriones y logística clara.";
+  if (value.includes("cultural") || value.includes("hist")) return "Diseñar paquetes culturales con storytelling fuerte y contenido previo que eleve percepción de valor.";
+  if (value.includes("naturaleza")) return "Ofrecer propuestas de naturaleza segmentadas por exigencia física, distancia y duración.";
+  if (value.includes("fin de semana")) return "Construir paquetes de fin de semana con reserva anticipada y calendario trimestral.";
+  if (value.includes("personalizadas")) return "Usar el interés para capturar briefs y convertirlos en paquetes privados o de mayor ticket.";
+  if (value.includes("grupos reducidos")) return "Testear grupos reducidos como propuesta premium, no como reducción de escala operativa.";
+  return "Crear una hipótesis de oferta, lanzarla con preventa controlada y medir consultas, reservas y margen antes de escalar.";
+}
+
+function actionForImprovement(area) {
+  const value = String(area || "").toLowerCase();
+  if (value.includes("itinerario") || value.includes("incluidos")) return "Crear una plantilla única de cotización con bloque de incluidos/no incluidos, tiempos y condiciones.";
+  if (value.includes("fechas")) return "Planificar calendario visible por mes y capturar lista de espera para nuevas salidas.";
+  if (value.includes("variedad")) return "Ordenar roadmap de productos por demanda, margen y facilidad operativa.";
+  if (value.includes("comunicación previa")) return "Implementar secuencia previa a la salida: confirmación, recordatorio, punto de encuentro y checklist.";
+  if (value.includes("pago")) return "Reducir fricción de pago mostrando opciones desde el primer contacto.";
+  if (value.includes("contenido visual")) return "Priorizar fotos, videos cortos y testimonios. En turismo, lo visual reduce incertidumbre.";
+  if (value.includes("seguimiento")) return "Crear follow-up de cotización a 24/48 horas con respuesta a objeciones frecuentes.";
+  if (value.includes("nada")) return "Mantener el proceso actual y buscar crecimiento por referidos, recompra o nuevos productos.";
+  return "Convertir esta mejora en una tarea con responsable, fecha y métrica de control.";
+}
+
+function actionForStage(stage) {
+  const value = String(stage || "").toLowerCase();
+  if (value.includes("participé") || value.includes("participe")) return "La muestra está midiendo postventa. Usarla para recompra, referidos y mejora de experiencia.";
+  if (value.includes("evaluando")) return "La muestra está midiendo preventa activa. Priorizar objeciones, claridad de propuesta y cierre comercial.";
+  if (value.includes("pedí información") || value.includes("pedi informacion") || value.includes("todavía no decidí") || value.includes("todavia no decidi")) return "La muestra está midiendo leads indecisos. Revisar velocidad de respuesta, propuesta de valor y seguimiento.";
+  if (value.includes("explorando")) return "La muestra está midiendo demanda temprana. Usarla para contenido, educación y nurturing, no para forecast inmediato.";
+  return "Separar análisis por etapa para no mezclar postventa, preventa y pérdida comercial.";
+}
+
 function buildInsights(rows, metrics) {
-  if (!rows.length) return ["Todavía no hay evidencia suficiente. Publicá el link o generá un QR y recién después discutimos estrategia."];
+  if (!rows.length) return ["No hay respuestas bajo los filtros activos. Acción inmediata: validar link público, momento de envío y canal de distribución antes de interpretar el dashboard."];
+
   const messages = [];
-  const lowEffort = rows.filter(r => Number(r.effort_score) <= 3).length;
-  const lowEffortPct = Math.round((lowEffort / rows.length) * 100);
-  const lowTrust = rows.filter(r => Number(r.trust_score) <= 3).length;
-  const lowTrustPct = Math.round((lowTrust / rows.length) * 100);
+  const total = rows.length;
+  const quality = sampleQualityLabel(total);
   const [friction, frictionCount] = metrics.frictionTop;
   const [product, productCount] = metrics.productTop;
   const improvement = topEntry(countBy(rows, "improvement_area"));
   const price = topEntry(countBy(rows, "price_sensitivity"));
   const stage = topEntry(countBy(rows, "travel_stage"));
+  const passives = rows.map(r => Number(r.nps)).filter(v => Number.isFinite(v) && v >= 7 && v <= 8).length;
+  const lowEffort = rows.filter(r => Number(r.effort_score) <= 3).length;
+  const lowTrust = rows.filter(r => Number(r.trust_score) <= 3).length;
+  const lowCommunication = rows.filter(r => Number(r.communication_quality) <= 3).length;
 
-  messages.push(`La fricción dominante es "${friction}" con ${frictionCount} respuestas. Ese punto debe entrar al backlog operativo antes que cualquier rediseño cosmético.`);
-  messages.push(`La oportunidad de producto más mencionada es "${product}" con ${productCount} respuestas. No es una idea: es señal de demanda.`);
-  messages.push(`El área prioritaria de mejora es "${improvement[0]}". Si el equipo comercial pide foco, empieza por ahí.`);
-  messages.push(`El ${lowEffortPct}% reporta una experiencia poco simple (esfuerzo ≤ 3). Cada punto de fricción agrega costo comercial invisible.`);
-  messages.push(`El ${lowTrustPct}% marca confianza baja o media (≤ 3). En viajes, la confianza no es intangible: convierte o mata la venta.`);
-  messages.push(`La percepción de precio más frecuente es "${price[0]}". Cruzalo con producto antes de bajar precios; descontar sin diagnóstico es quemar margen.`);
-  messages.push(`La etapa más frecuente es "${stage[0]}". Esto define si la encuesta está capturando postventa, preventa o pérdida comercial.`);
+  messages.push(`Base analizada: ${formatNumber(total)} respuestas. Nivel de lectura: ${quality.label}.${quality.minNext ? ` Próximo hito recomendado: ${quality.minNext} respuestas antes de tomar decisiones estructurales.` : " La base ya permite seguimiento por tendencia y segmentación."}`);
+  messages.push(`Riesgo prioritario: "${friction}" concentra ${formatNumber(frictionCount)} respuestas (${percentage(frictionCount, total)}%). Acción: ${actionForFriction(friction)}`);
+  messages.push(`Oportunidad de crecimiento: "${product}" concentra ${formatNumber(productCount)} respuestas (${percentage(productCount, total)}%). Acción: ${actionForProduct(product)}`);
+  messages.push(`Mejora más solicitada: "${improvement[0]}" (${percentage(improvement[1], total)}%). Acción: ${actionForImprovement(improvement[0])}`);
+  messages.push(`Etapa dominante: "${stage[0]}" (${percentage(stage[1], total)}%). Implicancia: ${actionForStage(stage[0])}`);
+  messages.push(`Lectura comercial: experiencia ${formatNumber(metrics.experience, 1)}/5 (${fivePointBand(metrics.experience)}), esfuerzo ${formatNumber(metrics.effort, 1)}/5 (${fivePointBand(metrics.effort)}) y NPS ${formatNumber(metrics.nps)} (${npsBand(metrics.nps)}). No leer satisfacción sin cruzarla con fricción: ahí está la pérdida de conversión.`);
+  messages.push(`NPS operativo: ${formatNumber(metrics.promoters)} promotores, ${formatNumber(passives)} pasivos y ${formatNumber(metrics.detractors)} detractores. Los pasivos no son crisis, pero tampoco son motor de referidos.`);
+  messages.push(`Fricción de proceso: ${percentage(lowEffort, total)}% reporta esfuerzo medio/bajo (≤3), ${percentage(lowTrust, total)}% confianza media/baja (≤3) y ${percentage(lowCommunication, total)}% claridad media/baja (≤3). Si alguno supera 25%, hay pérdida comercial silenciosa.`);
+  messages.push(`Precio: la percepción dominante es "${price[0]}" (${percentage(price[1], total)}%). Decisión: cruzar esta señal con producto y etapa antes de tocar margen.`);
 
   const customInsights = buildCustomInsights(rows).slice(0, 5);
   return [...messages, ...customInsights];
@@ -727,26 +813,40 @@ function buildCustomInsights(rows) {
     if (!values.length) return;
     if (q.type === "number") {
       const nums = values.map(Number).filter(Number.isFinite);
-      if (nums.length) insights.push(`Campo personalizado "${q.label}": promedio ${formatNumber(avg(nums), 1)} sobre ${formatNumber(nums.length)} registros.`);
+      if (nums.length) insights.push(`Campo personalizado "${q.label}": promedio ${formatNumber(avg(nums), 1)} sobre ${formatNumber(nums.length)} registros. Usarlo solo si tiene responsable y decisión asociada.`);
       return;
     }
     if (q.type === "select") {
       const top = topEntry(countBy(values, v => v));
-      insights.push(`Campo personalizado "${q.label}": domina "${top[0]}" con ${top[1]} respuestas.`);
+      insights.push(`Campo personalizado "${q.label}": domina "${top[0]}" con ${formatNumber(top[1])} respuestas (${percentage(top[1], values.length)}%).`);
       return;
     }
-    insights.push(`Campo personalizado "${q.label}": ${formatNumber(values.length)} registros contienen información útil.`);
+    insights.push(`Campo personalizado "${q.label}": ${formatNumber(values.length)} registros con información cualitativa para revisión manual.`);
   });
   return insights;
 }
 
 function buildExecutiveSummary(rows, metrics) {
-  if (!rows.length) return ["No hay respuestas bajo los filtros activos.<span>Acción sugerida: validar link público, QR o momento de envío.</span>"];
+  if (!rows.length) return ["No hay respuestas bajo los filtros activos.<span>Acción sugerida: validar link público, QR, canal de envío y fecha del filtro.</span>"];
+
+  const total = rows.length;
+  const quality = sampleQualityLabel(total);
+  const [friction, frictionCount] = metrics.frictionTop;
+  const [product, productCount] = metrics.productTop;
+  const improvement = topEntry(countBy(rows, "improvement_area"));
+  const stage = topEntry(countBy(rows, "travel_stage"));
+  const price = topEntry(countBy(rows, "price_sensitivity"));
+  const passives = rows.map(r => Number(r.nps)).filter(v => Number.isFinite(v) && v >= 7 && v <= 8).length;
+
   return [
-    `<strong>Base analizada:</strong> ${formatNumber(rows.length)} respuestas.<span>Lectura sobre filtros activos, no sobre toda la historia si hay filtros aplicados.</span>`,
-    `<strong>Experiencia:</strong> media ${formatNumber(metrics.experience, 1)}/5, esfuerzo ${formatNumber(metrics.effort, 1)}/5 y NPS ${formatNumber(metrics.nps)}.<span>Un NPS sin lectura de fricción es vanity metric con corbata.</span>`,
-    `<strong>Fricción principal:</strong> ${escapeHtml(metrics.frictionTop[0])}.<span>Debe traducirse en una acción concreta: guion comercial, mejora de cotización, tiempos de respuesta o propuesta de valor.</span>`,
-    `<strong>Producto con mayor señal:</strong> ${escapeHtml(metrics.productTop[0])}.<span>Usalo para nuevos paquetes, campañas o validación de oferta.</span>`
+    `<strong>Validez de lectura:</strong> ${formatNumber(total)} respuestas; base ${quality.label}.<span>${quality.minNext ? `Usar como señal, no como sentencia. Objetivo mínimo recomendado: ${quality.minNext} respuestas comparables.` : "La muestra permite gestionar tendencia, segmentar y priorizar acciones."}</span>`,
+    `<strong>Performance comercial:</strong> experiencia ${formatNumber(metrics.experience, 1)}/5 (${fivePointBand(metrics.experience)}), esfuerzo ${formatNumber(metrics.effort, 1)}/5 (${fivePointBand(metrics.effort)}) y NPS ${formatNumber(metrics.nps)} (${npsBand(metrics.nps)}).<span>Distribución NPS: ${formatNumber(metrics.promoters)} promotores, ${formatNumber(passives)} pasivos y ${formatNumber(metrics.detractors)} detractores.</span>`,
+    `<strong>Principal cuello de botella:</strong> ${escapeHtml(friction)} (${percentage(frictionCount, total)}%).<span>${escapeHtml(actionForFriction(friction))}</span>`,
+    `<strong>Palanca de crecimiento:</strong> ${escapeHtml(product)} (${percentage(productCount, total)}%).<span>${escapeHtml(actionForProduct(product))}</span>`,
+    `<strong>Prioridad operativa:</strong> ${escapeHtml(improvement[0])} (${percentage(improvement[1], total)}%).<span>${escapeHtml(actionForImprovement(improvement[0]))}</span>`,
+    `<strong>Contexto de embudo:</strong> ${escapeHtml(stage[0])} (${percentage(stage[1], total)}%).<span>${escapeHtml(actionForStage(stage[0]))}</span>`,
+    `<strong>Lectura de precio:</strong> ${escapeHtml(price[0])} (${percentage(price[1], total)}%).<span>No ajustar precios sin cruzar esta señal con producto, fricción y etapa. El descuento sin diagnóstico erosiona margen y no necesariamente aumenta conversión.</span>`,
+    `<strong>Plan de 7 días:</strong> resolver la fricción principal, lanzar una prueba controlada sobre el producto con mayor señal y medir variación en NPS, esfuerzo y conversión.<span>Responsable sugerido: comercial/producto. Métrica de control: caída de la fricción dominante en la próxima muestra.</span>`
   ];
 }
 
